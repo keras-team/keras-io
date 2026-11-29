@@ -118,8 +118,8 @@ print("Words: ", sample["tokens"])
 
 sample_tokens = [
     tokenizer.id_to_token(token_id)
-    for word in sample["tokens"]
-    for token_id in np.asarray(tokenizer(word)).tolist()
+    for pieces in tokenizer(sample["tokens"])
+    for token_id in np.asarray(pieces).tolist()
 ]
 
 print("Tokens:", sample_tokens)
@@ -159,7 +159,7 @@ the backbone expects in every sentence. We explain them in detail below.
 """
 
 lengths = [
-    sum(len(np.asarray(tokenizer(word))) for word in sentence["tokens"]) + 2
+    sum(len(np.asarray(pieces)) for pieces in tokenizer(sentence["tokens"])) + 2
     for sentence in conll_dataset["train"]
 ]
 
@@ -241,8 +241,9 @@ The function:
 def align_labels(words, tags):
     token_ids = [tokenizer.cls_token_id]
     labels = [IGNORE]
-    for word, tag in zip(words, tags):
-        pieces = np.asarray(tokenizer(word)).tolist()
+    # Tokenize all words of the sentence in one call, which is much faster.
+    pieces_per_word = [np.asarray(pieces).tolist() for pieces in tokenizer(words)]
+    for pieces, tag in zip(pieces_per_word, tags):
         token_ids += pieces
         # Only the first piece of each word gets the word's label.
         labels += [tag] + [IGNORE] * (len(pieces) - 1)
