@@ -71,9 +71,6 @@ VOCAB_SIZE = 5000  # Limits parameters in model.
 
 # Training
 EPOCHS = 5
-
-# Inference
-NUM_TOKENS_TO_GENERATE = 80
 ```
 
 ---
@@ -355,6 +352,9 @@ The second is the ability to output the final dense "hidden state" of each
 generated token. This is used by `keras_hub.samplers.ContrastiveSampler`, which
 avoids repetition by penalizing repeated hidden states. Both are optional, and
 we will ignore them for now.
+
+See the [samplers API documentation](https://keras.io/keras_hub/api/samplers/)
+for a full description of the `next` function and the sampler call arguments.
 
 
 ```python
