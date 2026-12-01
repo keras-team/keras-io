@@ -2961,6 +2961,76 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "qwen2_5_vl/",
+            "title": "Qwen2.5 VL",
+            "toc": True,
+            "children": [
+                {
+                    "path": "qwen2_5_vl_tokenizer",
+                    "title": "Qwen2_5VLTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.Qwen2_5VLTokenizer",
+                        "keras_hub.tokenizers.Qwen2_5VLTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_image_converter",
+                    "title": "Qwen2_5VLImageConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen2_5VLImageConverter",
+                        "keras_hub.layers.Qwen2_5VLImageConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_video_converter",
+                    "title": "Qwen2_5VLVideoConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen2_5VLVideoConverter",
+                        "keras_hub.layers.Qwen2_5VLVideoConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_backbone",
+                    "title": "Qwen2_5VLBackbone model",
+                    "generate": [
+                        "keras_hub.models.Qwen2_5VLBackbone",
+                        "keras_hub.models.Qwen2_5VLBackbone.from_preset",
+                        "keras_hub.models.Qwen2_5VLBackbone.token_embedding",
+                        "keras_hub.models.Qwen2_5VLBackbone.enable_lora",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_causal_lm",
+                    "title": "Qwen2_5VLCausalLM model",
+                    "generate": [
+                        "keras_hub.models.Qwen2_5VLCausalLM",
+                        "keras_hub.models.Qwen2_5VLCausalLM.from_preset",
+                        "keras_hub.models.Qwen2_5VLCausalLM.generate",
+                        "keras_hub.models.Qwen2_5VLCausalLM.backbone",
+                        "keras_hub.models.Qwen2_5VLCausalLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_causal_lm_preprocessor",
+                    "title": "Qwen2_5VLCausalLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Qwen2_5VLCausalLMPreprocessor",
+                        "keras_hub.models.Qwen2_5VLCausalLMPreprocessor.from_preset",
+                        "keras_hub.models.Qwen2_5VLCausalLMPreprocessor.tokenizer",
+                        "keras_hub.models.Qwen2_5VLCausalLMPreprocessor.image_converter",
+                        "keras_hub.models.Qwen2_5VLCausalLMPreprocessor.video_converter",
+                    ],
+                },
+                {
+                    "path": "qwen2_5_vl_vision_encoder",
+                    "title": "Qwen2_5VLVisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.Qwen2_5VLVisionEncoder",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "qwen3/",
             "title": "Qwen3",
             "toc": True,
@@ -3001,6 +3071,76 @@ MODELS_MASTER = {
                         "keras_hub.models.Qwen3CausalLMPreprocessor",
                         "keras_hub.models.Qwen3CausalLMPreprocessor.from_preset",
                         "keras_hub.models.Qwen3CausalLMPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
+            "path": "qwen3_vl/",
+            "title": "Qwen3 VL",
+            "toc": True,
+            "children": [
+                {
+                    "path": "qwen3_vl_tokenizer",
+                    "title": "Qwen3VLTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.Qwen3VLTokenizer",
+                        "keras_hub.tokenizers.Qwen3VLTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_image_converter",
+                    "title": "Qwen3VLImageConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen3VLImageConverter",
+                        "keras_hub.layers.Qwen3VLImageConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_video_converter",
+                    "title": "Qwen3VLVideoConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen3VLVideoConverter",
+                        "keras_hub.layers.Qwen3VLVideoConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_backbone",
+                    "title": "Qwen3VLBackbone model",
+                    "generate": [
+                        "keras_hub.models.Qwen3VLBackbone",
+                        "keras_hub.models.Qwen3VLBackbone.from_preset",
+                        "keras_hub.models.Qwen3VLBackbone.token_embedding",
+                        "keras_hub.models.Qwen3VLBackbone.enable_lora",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_causal_lm",
+                    "title": "Qwen3VLCausalLM model",
+                    "generate": [
+                        "keras_hub.models.Qwen3VLCausalLM",
+                        "keras_hub.models.Qwen3VLCausalLM.from_preset",
+                        "keras_hub.models.Qwen3VLCausalLM.generate",
+                        "keras_hub.models.Qwen3VLCausalLM.backbone",
+                        "keras_hub.models.Qwen3VLCausalLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_causal_lm_preprocessor",
+                    "title": "Qwen3VLCausalLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Qwen3VLCausalLMPreprocessor",
+                        "keras_hub.models.Qwen3VLCausalLMPreprocessor.from_preset",
+                        "keras_hub.models.Qwen3VLCausalLMPreprocessor.tokenizer",
+                        "keras_hub.models.Qwen3VLCausalLMPreprocessor.image_converter",
+                        "keras_hub.models.Qwen3VLCausalLMPreprocessor.video_converter",
+                    ],
+                },
+                {
+                    "path": "qwen3_vl_vision_encoder",
+                    "title": "Qwen3VLVisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.Qwen3VLVisionEncoder",
                     ],
                 },
             ],
