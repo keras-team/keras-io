@@ -2188,6 +2188,87 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "mobile_bert/",
+            "title": "MobileBert",
+            "toc": True,
+            "children": [
+                {
+                    "path": "mobile_bert_tokenizer",
+                    "title": "MobileBertTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.MobileBertTokenizer",
+                        "keras_hub.tokenizers.MobileBertTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_backbone",
+                    "title": "MobileBertBackbone model",
+                    "generate": [
+                        "keras_hub.models.MobileBertBackbone",
+                        "keras_hub.models.MobileBertBackbone.from_preset",
+                        "keras_hub.models.MobileBertBackbone.token_embedding",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_classifier",
+                    "title": "MobileBertTextClassifier model",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextClassifier",
+                        "keras_hub.models.MobileBertTextClassifier.from_preset",
+                        "keras_hub.models.MobileBertTextClassifier.backbone",
+                        "keras_hub.models.MobileBertTextClassifier.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_classifier_preprocessor",
+                    "title": "MobileBertTextClassifierPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor",
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_masked_lm",
+                    "title": "MobileBertMaskedLM model",
+                    "generate": [
+                        "keras_hub.models.MobileBertMaskedLM",
+                        "keras_hub.models.MobileBertMaskedLM.from_preset",
+                        "keras_hub.models.MobileBertMaskedLM.backbone",
+                        "keras_hub.models.MobileBertMaskedLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_masked_lm_preprocessor",
+                    "title": "MobileBertMaskedLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor",
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_embedder",
+                    "title": "MobileBertTextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextEmbedder",
+                        "keras_hub.models.MobileBertTextEmbedder.from_preset",
+                        "keras_hub.models.MobileBertTextEmbedder.backbone",
+                        "keras_hub.models.MobileBertTextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_embedder_preprocessor",
+                    "title": "MobileBertTextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor",
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "mobilenet/",
             "title": "MobileNet",
             "toc": True,
