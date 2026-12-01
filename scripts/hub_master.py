@@ -4351,6 +4351,11 @@ MODELING_LAYERS_MASTER = {
             "generate": ["keras_hub.layers.RotaryEmbedding"],
         },
         {
+            "path": "multimodal_rotary_embedding",
+            "title": "MultimodalRotaryEmbedding layer",
+            "generate": ["keras_hub.layers.MultimodalRotaryEmbedding"],
+        },
+        {
             "path": "sine_position_encoding",
             "title": "SinePositionEncoding layer",
             "generate": ["keras_hub.layers.SinePositionEncoding"],
