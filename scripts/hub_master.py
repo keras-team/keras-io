@@ -2189,7 +2189,7 @@ MODELS_MASTER = {
         },
         {
             "path": "mobile_bert/",
-            "title": "MobileBert",
+            "title": "MobileBERT",
             "toc": True,
             "children": [
                 {
