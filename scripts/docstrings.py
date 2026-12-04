@@ -1,6 +1,7 @@
 """Lightweight fork of Keras-Autodocs."""
 
 import warnings
+import ast
 import black
 import re
 import inspect
@@ -153,6 +154,47 @@ def import_object(string: str):
     return last_object_got
 
 
+def get_source_location(obj):
+    """Return the `(module name, line number)` where `obj` is defined.
+
+    A class can be exported with `__module__` set to a module that does not
+    contain its `class` statement, which `inspect` cannot resolve. In that
+    case the class is located through the module its own methods live in.
+    Returns `(None, None)` when the source cannot be found.
+    """
+    try:
+        return obj.__module__, inspect.getsourcelines(obj)[-1]
+    except (OSError, TypeError):
+        pass
+    if not inspect.isclass(obj):
+        return None, None
+    for name, member in vars(obj).items():
+        if isinstance(member, property):
+            member = member.fget
+        elif isinstance(member, (staticmethod, classmethod)):
+            member = member.__func__
+        if not inspect.isfunction(member):
+            continue
+        if member.__qualname__ != f"{obj.__qualname__}.{name}":
+            continue
+        member = inspect.unwrap(member)
+        try:
+            module = importlib.import_module(member.__module__)
+            tree = ast.parse(inspect.getsource(module))
+            line = member.__code__.co_firstlineno
+        except (ImportError, OSError, TypeError, SyntaxError, AttributeError):
+            continue
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.ClassDef)
+                and node.name == obj.__name__
+                and node.lineno <= line <= node.end_lineno
+            ):
+                first = node.decorator_list[0] if node.decorator_list else node
+                return module.__name__, first.lineno
+    return None, None
+
+
 def make_source_link(cls, project_url):
     if not hasattr(cls, "__module__"):
         return None
@@ -164,10 +206,12 @@ def make_source_link(cls, project_url):
         return None
     project_url = project_url[base_module]
     assert project_url.endswith("/"), f"{base_module} not found"
-    path = cls.__module__.replace(".", "/")
+    module_name, line = get_source_location(cls)
+    if module_name is None:
+        return None
+    path = module_name.replace(".", "/")
     if base_module in ("tf_keras",):
         path = path.replace("/src/", "/")
-    line = inspect.getsourcelines(cls)[-1]
     return (
         f'<span style="float:right;">'
         f"[[source]]({project_url}{path}.py#L{line})"
