@@ -166,6 +166,8 @@ def get_source_location(obj):
         return obj.__module__, inspect.getsourcelines(obj)[-1]
     except (OSError, TypeError):
         pass
+    # Fallback for `keras.Variable` and `keras.name_scope` in Keras 3.16.0.
+    # Remove once https://github.com/keras-team/keras/issues/24504 is fixed.
     if not inspect.isclass(obj):
         return None, None
     for name, member in vars(obj).items():
