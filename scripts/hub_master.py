@@ -17,6 +17,29 @@ BASE_CLASSES = {
             ],
         },
         {
+            "path": "block_diffusion_lm",
+            "title": "BlockDiffusionLM",
+            "generate": [
+                "keras_hub.models.BlockDiffusionLM",
+                "keras_hub.models.BlockDiffusionLM.from_preset",
+                "keras_hub.models.BlockDiffusionLM.compile",
+                "keras_hub.models.BlockDiffusionLM.generate",
+                "keras_hub.models.BlockDiffusionLM.save_to_preset",
+                "keras_hub.models.BlockDiffusionLM.preprocessor",
+                "keras_hub.models.BlockDiffusionLM.backbone",
+            ],
+        },
+        {
+            "path": "block_diffusion_lm_preprocessor",
+            "title": "BlockDiffusionLMPreprocessor",
+            "generate": [
+                "keras_hub.models.BlockDiffusionLMPreprocessor",
+                "keras_hub.models.BlockDiffusionLMPreprocessor.from_preset",
+                "keras_hub.models.BlockDiffusionLMPreprocessor.save_to_preset",
+                "keras_hub.models.BlockDiffusionLMPreprocessor.tokenizer",
+            ],
+        },
+        {
             "path": "causal_lm",
             "title": "CausalLM",
             "generate": [
@@ -37,6 +60,36 @@ BASE_CLASSES = {
                 "keras_hub.models.CausalLMPreprocessor.from_preset",
                 "keras_hub.models.CausalLMPreprocessor.save_to_preset",
                 "keras_hub.models.CausalLMPreprocessor.tokenizer",
+            ],
+        },
+        {
+            "path": "depth_estimator",
+            "title": "DepthEstimator",
+            "generate": [
+                "keras_hub.models.DepthEstimator",
+                "keras_hub.models.DepthEstimator.from_preset",
+                "keras_hub.models.DepthEstimator.compile",
+                "keras_hub.models.DepthEstimator.save_to_preset",
+                "keras_hub.models.DepthEstimator.preprocessor",
+                "keras_hub.models.DepthEstimator.backbone",
+            ],
+        },
+        {
+            "path": "depth_estimator_preprocessor",
+            "title": "DepthEstimatorPreprocessor",
+            "generate": [
+                "keras_hub.models.DepthEstimatorPreprocessor",
+                "keras_hub.models.DepthEstimatorPreprocessor.from_preset",
+                "keras_hub.models.DepthEstimatorPreprocessor.save_to_preset",
+            ],
+        },
+        {
+            "path": "feature_pyramid_backbone",
+            "title": "FeaturePyramidBackbone",
+            "generate": [
+                "keras_hub.models.FeaturePyramidBackbone",
+                "keras_hub.models.FeaturePyramidBackbone.from_preset",
+                "keras_hub.models.FeaturePyramidBackbone.pyramid_outputs",
             ],
         },
         {
@@ -86,6 +139,15 @@ BASE_CLASSES = {
             ],
         },
         {
+            "path": "image_segmenter_preprocessor",
+            "title": "ImageSegmenterPreprocessor",
+            "generate": [
+                "keras_hub.models.ImageSegmenterPreprocessor",
+                "keras_hub.models.ImageSegmenterPreprocessor.from_preset",
+                "keras_hub.models.ImageSegmenterPreprocessor.save_to_preset",
+            ],
+        },
+        {
             "path": "inpaint",
             "title": "Inpaint",
             "generate": [
@@ -118,6 +180,27 @@ BASE_CLASSES = {
                 "keras_hub.models.MaskedLMPreprocessor.from_preset",
                 "keras_hub.models.MaskedLMPreprocessor.save_to_preset",
                 "keras_hub.models.MaskedLMPreprocessor.tokenizer",
+            ],
+        },
+        {
+            "path": "object_detector",
+            "title": "ObjectDetector",
+            "generate": [
+                "keras_hub.models.ObjectDetector",
+                "keras_hub.models.ObjectDetector.from_preset",
+                "keras_hub.models.ObjectDetector.compile",
+                "keras_hub.models.ObjectDetector.save_to_preset",
+                "keras_hub.models.ObjectDetector.preprocessor",
+                "keras_hub.models.ObjectDetector.backbone",
+            ],
+        },
+        {
+            "path": "object_detector_preprocessor",
+            "title": "ObjectDetectorPreprocessor",
+            "generate": [
+                "keras_hub.models.ObjectDetectorPreprocessor",
+                "keras_hub.models.ObjectDetectorPreprocessor.from_preset",
+                "keras_hub.models.ObjectDetectorPreprocessor.save_to_preset",
             ],
         },
         {
@@ -219,6 +302,15 @@ BASE_CLASSES = {
                 "keras_hub.models.TextToImage.preprocessor",
                 "keras_hub.models.TextToImage.backbone",
                 "keras_hub.models.TextToImage.generate",
+            ],
+        },
+        {
+            "path": "text_to_image_preprocessor",
+            "title": "TextToImagePreprocessor",
+            "generate": [
+                "keras_hub.models.TextToImagePreprocessor",
+                "keras_hub.models.TextToImagePreprocessor.from_preset",
+                "keras_hub.models.TextToImagePreprocessor.save_to_preset",
             ],
         },
         {
@@ -444,6 +536,25 @@ MODELS_MASTER = {
                         "keras_hub.models.BertMaskedLMPreprocessor.tokenizer",
                     ],
                 },
+                {
+                    "path": "bert_text_embedder",
+                    "title": "BertTextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.BertTextEmbedder",
+                        "keras_hub.models.BertTextEmbedder.from_preset",
+                        "keras_hub.models.BertTextEmbedder.backbone",
+                        "keras_hub.models.BertTextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "bert_text_embedder_preprocessor",
+                    "title": "BertTextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.BertTextEmbedderPreprocessor",
+                        "keras_hub.models.BertTextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.BertTextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
             ],
         },
         {
@@ -523,6 +634,34 @@ MODELS_MASTER = {
                         "keras_hub.models.BLIP2Seq2SeqLMPreprocessor.from_preset",
                         "keras_hub.models.BLIP2Seq2SeqLMPreprocessor.image_converter",
                         "keras_hub.models.BLIP2Seq2SeqLMPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "blip2_vision_encoder",
+                    "title": "BLIP2VisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.BLIP2VisionEncoder",
+                    ],
+                },
+                {
+                    "path": "blip2_qformer",
+                    "title": "BLIP2QFormer model",
+                    "generate": [
+                        "keras_hub.models.BLIP2QFormer",
+                    ],
+                },
+                {
+                    "path": "blip2_custom_opt",
+                    "title": "BLIP2CustomOPT model",
+                    "generate": [
+                        "keras_hub.models.BLIP2CustomOPT",
+                    ],
+                },
+                {
+                    "path": "blip2_flan_t5",
+                    "title": "BLIP2FlanT5 model",
+                    "generate": [
+                        "keras_hub.models.BLIP2FlanT5",
                     ],
                 },
             ],
@@ -608,6 +747,20 @@ MODELS_MASTER = {
                         "keras_hub.models.CLIPPreprocessor",
                         "keras_hub.models.CLIPPreprocessor.from_preset",
                         "keras_hub.models.CLIPPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "clip_text_encoder",
+                    "title": "CLIPTextEncoder model",
+                    "generate": [
+                        "keras_hub.models.CLIPTextEncoder",
+                    ],
+                },
+                {
+                    "path": "clip_vision_encoder",
+                    "title": "CLIPVisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.CLIPVisionEncoder",
                     ],
                 },
             ],
@@ -914,6 +1067,15 @@ MODELS_MASTER = {
                         "keras_hub.models.DepthAnythingDepthEstimator.backbone",
                     ],
                 },
+                {
+                    "path": "depth_anything_depth_estimator_preprocessor",
+                    "title": "DepthAnythingDepthEstimatorPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.DepthAnythingDepthEstimatorPreprocessor",
+                        "keras_hub.models.DepthAnythingDepthEstimatorPreprocessor.from_preset",
+                        "keras_hub.models.DepthAnythingDepthEstimatorPreprocessor.image_converter",
+                    ],
+                },
             ],
         },
         {
@@ -1074,6 +1236,32 @@ MODELS_MASTER = {
                         "keras_hub.models.DistilBertMaskedLMPreprocessor",
                         "keras_hub.models.DistilBertMaskedLMPreprocessor.from_preset",
                         "keras_hub.models.DistilBertMaskedLMPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
+            "path": "edrec/",
+            "title": "EdRec",
+            "toc": True,
+            "children": [
+                {
+                    "path": "edrec_backbone",
+                    "title": "EdRecBackbone model",
+                    "generate": [
+                        "keras_hub.models.EdRecBackbone",
+                        "keras_hub.models.EdRecBackbone.from_preset",
+                        "keras_hub.models.EdRecBackbone.token_embedding",
+                    ],
+                },
+                {
+                    "path": "edrec_seq_2_seq_lm",
+                    "title": "EdRecSeq2SeqLM model",
+                    "generate": [
+                        "keras_hub.models.EdRecSeq2SeqLM",
+                        "keras_hub.models.EdRecSeq2SeqLM.from_preset",
+                        "keras_hub.models.EdRecSeq2SeqLM.generate",
+                        "keras_hub.models.EdRecSeq2SeqLM.backbone",
                     ],
                 },
             ],
@@ -1517,6 +1705,32 @@ MODELS_MASTER = {
                         "keras_hub.models.Gemma3CausalLMPreprocessor.tokenizer",
                     ],
                 },
+                {
+                    "path": "gemma3_text_embedder",
+                    "title": "Gemma3TextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.Gemma3TextEmbedder",
+                        "keras_hub.models.Gemma3TextEmbedder.from_preset",
+                        "keras_hub.models.Gemma3TextEmbedder.backbone",
+                        "keras_hub.models.Gemma3TextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "gemma3_text_embedder_preprocessor",
+                    "title": "Gemma3TextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Gemma3TextEmbedderPreprocessor",
+                        "keras_hub.models.Gemma3TextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.Gemma3TextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "gemma3_vision_encoder",
+                    "title": "Gemma3VisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.Gemma3VisionEncoder",
+                    ],
+                },
             ],
         },
         {
@@ -1645,6 +1859,15 @@ MODELS_MASTER = {
                         "keras_hub.models.Gemma4CausalLMPreprocessor",
                         "keras_hub.models.Gemma4CausalLMPreprocessor.from_preset",
                         "keras_hub.models.Gemma4CausalLMPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "gemma4_assistant_causal_lm",
+                    "title": "Gemma4AssistantCausalLM model",
+                    "generate": [
+                        "keras_hub.models.Gemma4AssistantCausalLM",
+                        "keras_hub.models.Gemma4AssistantCausalLM.from_preset",
+                        "keras_hub.models.Gemma4AssistantCausalLM.backbone",
                     ],
                 },
                 {
@@ -2582,6 +2805,14 @@ MODELS_MASTER = {
                     ],
                 },
                 {
+                    "path": "pali_gemma_image_converter",
+                    "title": "PaliGemmaImageConverter",
+                    "generate": [
+                        "keras_hub.layers.PaliGemmaImageConverter",
+                        "keras_hub.layers.PaliGemmaImageConverter.from_preset",
+                    ],
+                },
+                {
                     "path": "pali_gemma_backbone",
                     "title": "PaliGemmaBackbone model",
                     "generate": [
@@ -2623,6 +2854,14 @@ MODELS_MASTER = {
                     "generate": [
                         "keras_hub.tokenizers.PARSeqTokenizer",
                         "keras_hub.tokenizers.PARSeqTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "parseq_image_converter",
+                    "title": "PARSeqImageConverter",
+                    "generate": [
+                        "keras_hub.layers.PARSeqImageConverter",
+                        "keras_hub.layers.PARSeqImageConverter.from_preset",
                     ],
                 },
                 {
@@ -2787,6 +3026,25 @@ MODELS_MASTER = {
                         "keras_hub.models.Qwen3CausalLMPreprocessor.tokenizer",
                     ],
                 },
+                {
+                    "path": "qwen3_text_embedder",
+                    "title": "Qwen3TextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.Qwen3TextEmbedder",
+                        "keras_hub.models.Qwen3TextEmbedder.from_preset",
+                        "keras_hub.models.Qwen3TextEmbedder.backbone",
+                        "keras_hub.models.Qwen3TextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "qwen3_text_embedder_preprocessor",
+                    "title": "Qwen3TextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Qwen3TextEmbedderPreprocessor",
+                        "keras_hub.models.Qwen3TextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.Qwen3TextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
             ],
         },
         {
@@ -2859,6 +3117,22 @@ MODELS_MASTER = {
                     "generate": [
                         "keras_hub.models.Qwen3_5MoeTokenizer",
                         "keras_hub.models.Qwen3_5MoeTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_5_moe_image_converter",
+                    "title": "Qwen3_5MoeImageConverter",
+                    "generate": [
+                        "keras_hub.models.Qwen3_5MoeImageConverter",
+                        "keras_hub.models.Qwen3_5MoeImageConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_5_moe_video_converter",
+                    "title": "Qwen3_5MoeVideoConverter",
+                    "generate": [
+                        "keras_hub.models.Qwen3_5MoeVideoConverter",
+                        "keras_hub.models.Qwen3_5MoeVideoConverter.from_preset",
                     ],
                 },
                 {
@@ -3130,6 +3404,68 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "roformer_v2/",
+            "title": "RoformerV2",
+            "toc": True,
+            "children": [
+                {
+                    "path": "roformer_v2_tokenizer",
+                    "title": "RoformerV2Tokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.RoformerV2Tokenizer",
+                        "keras_hub.tokenizers.RoformerV2Tokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "roformer_v2_backbone",
+                    "title": "RoformerV2Backbone model",
+                    "generate": [
+                        "keras_hub.models.RoformerV2Backbone",
+                        "keras_hub.models.RoformerV2Backbone.from_preset",
+                        "keras_hub.models.RoformerV2Backbone.token_embedding",
+                    ],
+                },
+                {
+                    "path": "roformer_v2_text_classifier",
+                    "title": "RoformerV2TextClassifier model",
+                    "generate": [
+                        "keras_hub.models.RoformerV2TextClassifier",
+                        "keras_hub.models.RoformerV2TextClassifier.from_preset",
+                        "keras_hub.models.RoformerV2TextClassifier.backbone",
+                        "keras_hub.models.RoformerV2TextClassifier.preprocessor",
+                    ],
+                },
+                {
+                    "path": "roformer_v2_text_classifier_preprocessor",
+                    "title": "RoformerV2TextClassifierPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.RoformerV2TextClassifierPreprocessor",
+                        "keras_hub.models.RoformerV2TextClassifierPreprocessor.from_preset",
+                        "keras_hub.models.RoformerV2TextClassifierPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "roformer_v2_masked_lm",
+                    "title": "RoformerV2MaskedLM model",
+                    "generate": [
+                        "keras_hub.models.RoformerV2MaskedLM",
+                        "keras_hub.models.RoformerV2MaskedLM.from_preset",
+                        "keras_hub.models.RoformerV2MaskedLM.backbone",
+                        "keras_hub.models.RoformerV2MaskedLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "roformer_v2_masked_lm_preprocessor",
+                    "title": "RoformerV2MaskedLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.RoformerV2MaskedLMPreprocessor",
+                        "keras_hub.models.RoformerV2MaskedLMPreprocessor.from_preset",
+                        "keras_hub.models.RoformerV2MaskedLMPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "rwkv7/",
             "title": "RWKV7",
             "toc": True,
@@ -3319,6 +3655,48 @@ MODELS_MASTER = {
                         "keras_hub.models.SAM3PromptableConceptImageSegmenterPreprocessor.image_converter",
                     ],
                 },
+                {
+                    "path": "sam3_vision_encoder",
+                    "title": "SAM3VisionEncoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3VisionEncoder",
+                    ],
+                },
+                {
+                    "path": "sam3_text_encoder",
+                    "title": "SAM3TextEncoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3TextEncoder",
+                    ],
+                },
+                {
+                    "path": "sam3_geometry_encoder",
+                    "title": "SAM3GeometryEncoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3GeometryEncoder",
+                    ],
+                },
+                {
+                    "path": "sam3_detr_encoder",
+                    "title": "SAM3DetrEncoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3DetrEncoder",
+                    ],
+                },
+                {
+                    "path": "sam3_detr_decoder",
+                    "title": "SAM3DetrDecoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3DetrDecoder",
+                    ],
+                },
+                {
+                    "path": "sam3_mask_decoder",
+                    "title": "SAM3MaskDecoder layer",
+                    "generate": [
+                        "keras_hub.layers.SAM3MaskDecoder",
+                    ],
+                },
             ],
         },
         {
@@ -3357,6 +3735,20 @@ MODELS_MASTER = {
                         "keras_hub.models.SigLIPPreprocessor",
                         "keras_hub.models.SigLIPPreprocessor.from_preset",
                         "keras_hub.models.SigLIPPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "siglip_text_encoder",
+                    "title": "SigLIPTextEncoder model",
+                    "generate": [
+                        "keras_hub.models.SigLIPTextEncoder",
+                    ],
+                },
+                {
+                    "path": "siglip_vision_encoder",
+                    "title": "SigLIPVisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.SigLIPVisionEncoder",
                     ],
                 },
             ],
@@ -3605,6 +3997,28 @@ MODELS_MASTER = {
                         "keras_hub.models.T5Preprocessor.tokenizer",
                     ],
                 },
+                {
+                    "path": "t5_seq_2_seq_lm",
+                    "title": "T5Seq2SeqLM model",
+                    "generate": [
+                        "keras_hub.models.T5Seq2SeqLM",
+                        "keras_hub.models.T5Seq2SeqLM.from_preset",
+                        "keras_hub.models.T5Seq2SeqLM.generate",
+                        "keras_hub.models.T5Seq2SeqLM.backbone",
+                        "keras_hub.models.T5Seq2SeqLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "t5_seq_2_seq_lm_preprocessor",
+                    "title": "T5Seq2SeqLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.T5Seq2SeqLMPreprocessor",
+                        "keras_hub.models.T5Seq2SeqLMPreprocessor.from_preset",
+                        "keras_hub.models.T5Seq2SeqLMPreprocessor.generate_preprocess",
+                        "keras_hub.models.T5Seq2SeqLMPreprocessor.generate_postprocess",
+                        "keras_hub.models.T5Seq2SeqLMPreprocessor.tokenizer",
+                    ],
+                },
             ],
         },
         {
@@ -3668,6 +4082,14 @@ MODELS_MASTER = {
                         "keras_hub.tokenizers.T5Gemma2Tokenizer.from_preset",
                         "keras_hub.models.T5Gemma2Tokenizer",
                         "keras_hub.models.T5Gemma2Tokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "t5gemma2_image_converter",
+                    "title": "T5Gemma2ImageConverter",
+                    "generate": [
+                        "keras_hub.layers.T5Gemma2ImageConverter",
+                        "keras_hub.layers.T5Gemma2ImageConverter.from_preset",
                     ],
                 },
                 {
@@ -3982,6 +4404,25 @@ MODELS_MASTER = {
                         "keras_hub.models.XLMRobertaMaskedLMPreprocessor.tokenizer",
                     ],
                 },
+                {
+                    "path": "xlm_roberta_text_embedder",
+                    "title": "XLMRobertaTextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.XLMRobertaTextEmbedder",
+                        "keras_hub.models.XLMRobertaTextEmbedder.from_preset",
+                        "keras_hub.models.XLMRobertaTextEmbedder.backbone",
+                        "keras_hub.models.XLMRobertaTextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "xlm_roberta_text_embedder_preprocessor",
+                    "title": "XLMRobertaTextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.XLMRobertaTextEmbedderPreprocessor",
+                        "keras_hub.models.XLMRobertaTextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.XLMRobertaTextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
             ],
         },
     ],
@@ -4011,6 +4452,16 @@ SAMPLERS_MASTER = {
             "generate": ["keras_hub.samplers.ContrastiveSampler"],
         },
         {
+            "path": "diffusion_sampler",
+            "title": "DiffusionSampler",
+            "generate": ["keras_hub.samplers.DiffusionSampler"],
+        },
+        {
+            "path": "entropy_bound_sampler",
+            "title": "EntropyBoundSampler",
+            "generate": ["keras_hub.samplers.EntropyBoundSampler"],
+        },
+        {
             "path": "greedy_sampler",
             "title": "GreedySampler",
             "generate": ["keras_hub.samplers.GreedySampler"],
@@ -4021,6 +4472,11 @@ SAMPLERS_MASTER = {
             "generate": ["keras_hub.samplers.RandomSampler"],
         },
         {
+            "path": "speculative_sampler",
+            "title": "SpeculativeSampler",
+            "generate": ["keras_hub.samplers.SpeculativeSampler"],
+        },
+        {
             "path": "top_k_sampler",
             "title": "TopKSampler",
             "generate": ["keras_hub.samplers.TopKSampler"],
@@ -4029,6 +4485,16 @@ SAMPLERS_MASTER = {
             "path": "top_p_sampler",
             "title": "TopPSampler",
             "generate": ["keras_hub.samplers.TopPSampler"],
+        },
+        {
+            "path": "get",
+            "title": "get function",
+            "generate": ["keras_hub.samplers.get"],
+        },
+        {
+            "path": "deserialize",
+            "title": "deserialize function",
+            "generate": ["keras_hub.samplers.deserialize"],
         },
     ],
 }
@@ -4147,6 +4613,14 @@ PREPROCESSING_LAYERS_MASTER = {
             ],
         },
         {
+            "path": "video_converter",
+            "title": "VideoConverter layer",
+            "generate": [
+                "keras_hub.layers.VideoConverter",
+                "keras_hub.layers.VideoConverter.from_preset",
+            ],
+        },
+        {
             "path": "start_end_packer",
             "title": "StartEndPacker layer",
             "generate": ["keras_hub.layers.StartEndPacker"],
@@ -4240,6 +4714,26 @@ MODELING_LAYERS_MASTER = {
             "title": "CachedMultiHeadAttention layer",
             "generate": ["keras_hub.layers.CachedMultiHeadAttention"],
         },
+        {
+            "path": "rms_normalization",
+            "title": "RMSNormalization layer",
+            "generate": ["keras_hub.layers.RMSNormalization"],
+        },
+        {
+            "path": "anchor_generator",
+            "title": "AnchorGenerator layer",
+            "generate": ["keras_hub.layers.AnchorGenerator"],
+        },
+        {
+            "path": "box_matcher",
+            "title": "BoxMatcher layer",
+            "generate": ["keras_hub.layers.BoxMatcher"],
+        },
+        {
+            "path": "non_max_suppression",
+            "title": "NonMaxSuppression layer",
+            "generate": ["keras_hub.layers.NonMaxSuppression"],
+        },
     ],
 }
 
@@ -4253,6 +4747,26 @@ METRICS_MASTER = {
             "path": "perplexity",
             "title": "Perplexity metric",
             "generate": ["keras_hub.metrics.Perplexity"],
+        },
+        {
+            "path": "bleu",
+            "title": "Bleu metric",
+            "generate": ["keras_hub.metrics.Bleu"],
+        },
+        {
+            "path": "edit_distance",
+            "title": "EditDistance metric",
+            "generate": ["keras_hub.metrics.EditDistance"],
+        },
+        {
+            "path": "rouge_l",
+            "title": "RougeL metric",
+            "generate": ["keras_hub.metrics.RougeL"],
+        },
+        {
+            "path": "rouge_n",
+            "title": "RougeN metric",
+            "generate": ["keras_hub.metrics.RougeN"],
         },
     ],
 }
