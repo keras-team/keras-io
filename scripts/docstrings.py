@@ -1,7 +1,6 @@
 """Lightweight fork of Keras-Autodocs."""
 
 import warnings
-import sys
 import black
 import re
 import inspect
@@ -154,30 +153,6 @@ def import_object(string: str):
     return last_object_got
 
 
-def get_source_location(obj):
-    """Return the `(module name, line number)` where `obj` is defined.
-
-    A class can be exported with `__module__` set to a module that does not
-    contain its `class` statement, which `inspect` cannot resolve. In that
-    case the first superclass from the same project that can be resolved is
-    used, e.g. `keras.Variable` and `keras.name_scope` in Keras 3.16.0. See
-    https://github.com/keras-team/keras/issues/24504.
-    Returns `(None, None)` when the source cannot be found.
-    """
-    candidates = [obj]
-    if inspect.isclass(obj):
-        project = obj.__module__.split(".")[0]
-        candidates += [
-            base for base in obj.__mro__[1:] if base.__module__.split(".")[0] == project
-        ]
-    for candidate in candidates:
-        try:
-            return candidate.__module__, inspect.getsourcelines(candidate)[-1]
-        except (OSError, TypeError):
-            continue
-    return None, None
-
-
 def make_source_link(cls, project_url):
     if not hasattr(cls, "__module__"):
         return None
@@ -189,15 +164,10 @@ def make_source_link(cls, project_url):
         return None
     project_url = project_url[base_module]
     assert project_url.endswith("/"), f"{base_module} not found"
-    module_name, line = get_source_location(cls)
-    if module_name is None:
-        return None
-    path = module_name.replace(".", "/")
-    if hasattr(sys.modules.get(module_name), "__path__"):
-        # The module is a package, its source is in `__init__.py`.
-        path += "/__init__"
+    path = cls.__module__.replace(".", "/")
     if base_module in ("tf_keras",):
         path = path.replace("/src/", "/")
+    line = inspect.getsourcelines(cls)[-1]
     return (
         f'<span style="float:right;">'
         f"[[source]]({project_url}{path}.py#L{line})"
