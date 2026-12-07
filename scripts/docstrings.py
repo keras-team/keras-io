@@ -164,13 +164,46 @@ def make_source_link(cls, project_url):
         return None
     project_url = project_url[base_module]
     assert project_url.endswith("/"), f"{base_module} not found"
-    path = cls.__module__.replace(".", "/")
-    if base_module in ("tf_keras",):
+
+    if inspect.isclass(cls):
+        # If a backend specific subclass is the one tagged with `@keras_export`,
+        # we override `__module__`, which breaks `inspect.getsourcelines`.
+        # So we use the super-class, which is backend agnostic and has more
+        # interesting source and documentation anyway.
+        mro = cls.__mro__
+    else:
+        mro = (cls,)
+
+    line = None
+    file = None
+    for symbol in mro:
+        unwrapped = inspect.unwrap(symbol)
+        try:
+            file = inspect.getsourcefile(unwrapped)
+            if f"/{base_module}/" not in file:
+                # We went too far in MRO, we're no longer in the same package.
+                raise ValueError(
+                    f"Could not generate source link for {cls}. Reached "
+                    f"superclass {unwrapped}, which is outside of package "
+                    f"{base_module}. MRO: {mro}"
+                )
+            line = inspect.getsourcelines(unwrapped)[-1]
+            break
+        except OSError:
+            continue
+
+    if file is None or line is None:
+        return None
+
+    # Relative path. +1 to remove slash.
+    relative_path_start_index = file.rindex(f"/{base_module}/") + 1
+    path = file[relative_path_start_index:]
+    if base_module  == "tf_keras":
         path = path.replace("/src/", "/")
-    line = inspect.getsourcelines(cls)[-1]
+
     return (
         f'<span style="float:right;">'
-        f"[[source]]({project_url}{path}.py#L{line})"
+        f"[[source]]({project_url}{path}#L{line})"
         f"</span>"
     )
 
