@@ -2618,8 +2618,6 @@ API_MASTER = {
                         "keras.config.enable_unsafe_deserialization",
                         "keras.config.floatx",
                         "keras.config.set_floatx",
-                        "keras.config.x64_mode",
-                        "keras.config.set_x64_mode",
                         "keras.config.image_data_format",
                         "keras.config.set_image_data_format",
                         "keras.config.epsilon",
