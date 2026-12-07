@@ -1,7 +1,7 @@
 """Lightweight fork of Keras-Autodocs."""
 
 import warnings
-import ast
+import sys
 import black
 import re
 import inspect
@@ -159,41 +159,22 @@ def get_source_location(obj):
 
     A class can be exported with `__module__` set to a module that does not
     contain its `class` statement, which `inspect` cannot resolve. In that
-    case the class is located through the module its own methods live in.
+    case the first superclass from the same project that can be resolved is
+    used, e.g. `keras.Variable` and `keras.name_scope` in Keras 3.16.0. See
+    https://github.com/keras-team/keras/issues/24504.
     Returns `(None, None)` when the source cannot be found.
     """
-    try:
-        return obj.__module__, inspect.getsourcelines(obj)[-1]
-    except (OSError, TypeError):
-        pass
-    # Fallback for `keras.Variable` and `keras.name_scope` in Keras 3.16.0.
-    # Remove once https://github.com/keras-team/keras/issues/24504 is fixed.
-    if not inspect.isclass(obj):
-        return None, None
-    for name, member in vars(obj).items():
-        if isinstance(member, property):
-            member = member.fget
-        elif isinstance(member, (staticmethod, classmethod)):
-            member = member.__func__
-        if not inspect.isfunction(member):
-            continue
-        if member.__qualname__ != f"{obj.__qualname__}.{name}":
-            continue
-        member = inspect.unwrap(member)
+    candidates = [obj]
+    if inspect.isclass(obj):
+        project = obj.__module__.split(".")[0]
+        candidates += [
+            base for base in obj.__mro__[1:] if base.__module__.split(".")[0] == project
+        ]
+    for candidate in candidates:
         try:
-            module = importlib.import_module(member.__module__)
-            tree = ast.parse(inspect.getsource(module))
-            line = member.__code__.co_firstlineno
-        except (ImportError, OSError, TypeError, SyntaxError, AttributeError):
+            return candidate.__module__, inspect.getsourcelines(candidate)[-1]
+        except (OSError, TypeError):
             continue
-        for node in ast.walk(tree):
-            if (
-                isinstance(node, ast.ClassDef)
-                and node.name == obj.__name__
-                and node.lineno <= line <= node.end_lineno
-            ):
-                first = node.decorator_list[0] if node.decorator_list else node
-                return module.__name__, first.lineno
     return None, None
 
 
@@ -212,6 +193,9 @@ def make_source_link(cls, project_url):
     if module_name is None:
         return None
     path = module_name.replace(".", "/")
+    if hasattr(sys.modules.get(module_name), "__path__"):
+        # The module is a package, its source is in `__init__.py`.
+        path += "/__init__"
     if base_module in ("tf_keras",):
         path = path.replace("/src/", "/")
     return (
