@@ -554,7 +554,6 @@ HF](https://twitter.com/johnowhitaker/status/1689790373454041089?s=20)
 * [Keras NLP](https://keras.io/api/keras_hub/)
 * [BirdCLEF23: Pretraining is All you Need
 [Train]](https://www.kaggle.com/code/awsaf49/birdclef23-pretraining-is-all-you-need-train)
-[Train]](https://www.kaggle.com/code/awsaf49/birdclef23-pretraining-is-all-you-need-train)
 * [Triple Stratified KFold with
 TFRecords](https://www.kaggle.com/code/cdeotte/triple-stratified-kfold-with-tfrecords)
 """
