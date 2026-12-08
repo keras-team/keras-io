@@ -314,6 +314,28 @@ BASE_CLASSES = {
             ],
         },
         {
+            "path": "token_classifier",
+            "title": "TokenClassifier",
+            "generate": [
+                "keras_hub.models.TokenClassifier",
+                "keras_hub.models.TokenClassifier.from_preset",
+                "keras_hub.models.TokenClassifier.compile",
+                "keras_hub.models.TokenClassifier.save_to_preset",
+                "keras_hub.models.TokenClassifier.preprocessor",
+                "keras_hub.models.TokenClassifier.backbone",
+            ],
+        },
+        {
+            "path": "token_classifier_preprocessor",
+            "title": "TokenClassifierPreprocessor",
+            "generate": [
+                "keras_hub.models.TokenClassifierPreprocessor",
+                "keras_hub.models.TokenClassifierPreprocessor.from_preset",
+                "keras_hub.models.TokenClassifierPreprocessor.save_to_preset",
+                "keras_hub.models.TokenClassifierPreprocessor.tokenizer",
+            ],
+        },
+        {
             "path": "upload_preset",
             "title": "upload_preset",
             "generate": ["keras_hub.upload_preset"],
@@ -2411,6 +2433,87 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "mobile_bert/",
+            "title": "MobileBERT",
+            "toc": True,
+            "children": [
+                {
+                    "path": "mobile_bert_tokenizer",
+                    "title": "MobileBertTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.MobileBertTokenizer",
+                        "keras_hub.tokenizers.MobileBertTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_backbone",
+                    "title": "MobileBertBackbone model",
+                    "generate": [
+                        "keras_hub.models.MobileBertBackbone",
+                        "keras_hub.models.MobileBertBackbone.from_preset",
+                        "keras_hub.models.MobileBertBackbone.token_embedding",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_classifier",
+                    "title": "MobileBertTextClassifier model",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextClassifier",
+                        "keras_hub.models.MobileBertTextClassifier.from_preset",
+                        "keras_hub.models.MobileBertTextClassifier.backbone",
+                        "keras_hub.models.MobileBertTextClassifier.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_classifier_preprocessor",
+                    "title": "MobileBertTextClassifierPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor",
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertTextClassifierPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_masked_lm",
+                    "title": "MobileBertMaskedLM model",
+                    "generate": [
+                        "keras_hub.models.MobileBertMaskedLM",
+                        "keras_hub.models.MobileBertMaskedLM.from_preset",
+                        "keras_hub.models.MobileBertMaskedLM.backbone",
+                        "keras_hub.models.MobileBertMaskedLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_masked_lm_preprocessor",
+                    "title": "MobileBertMaskedLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor",
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertMaskedLMPreprocessor.tokenizer",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_embedder",
+                    "title": "MobileBertTextEmbedder model",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextEmbedder",
+                        "keras_hub.models.MobileBertTextEmbedder.from_preset",
+                        "keras_hub.models.MobileBertTextEmbedder.backbone",
+                        "keras_hub.models.MobileBertTextEmbedder.preprocessor",
+                    ],
+                },
+                {
+                    "path": "mobile_bert_text_embedder_preprocessor",
+                    "title": "MobileBertTextEmbedderPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor",
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor.from_preset",
+                        "keras_hub.models.MobileBertTextEmbedderPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "mobilenet/",
             "title": "MobileNet",
             "toc": True,
@@ -2748,6 +2851,49 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "openai_privacy_filter/",
+            "title": "OpenAI Privacy Filter",
+            "toc": True,
+            "children": [
+                {
+                    "path": "openai_privacy_filter_tokenizer",
+                    "title": "OpenAIPrivacyFilterTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.OpenAIPrivacyFilterTokenizer",
+                        "keras_hub.tokenizers.OpenAIPrivacyFilterTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "openai_privacy_filter_backbone",
+                    "title": "OpenAIPrivacyFilterBackbone model",
+                    "generate": [
+                        "keras_hub.models.OpenAIPrivacyFilterBackbone",
+                        "keras_hub.models.OpenAIPrivacyFilterBackbone.from_preset",
+                        "keras_hub.models.OpenAIPrivacyFilterBackbone.token_embedding",
+                    ],
+                },
+                {
+                    "path": "openai_privacy_filter_token_classifier",
+                    "title": "OpenAIPrivacyFilterTokenClassifier model",
+                    "generate": [
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifier",
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifier.from_preset",
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifier.backbone",
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifier.preprocessor",
+                    ],
+                },
+                {
+                    "path": "openai_privacy_filter_token_classifier_preprocessor",
+                    "title": "OpenAIPrivacyFilterTokenClassifierPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifierPreprocessor",
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifierPreprocessor.from_preset",
+                        "keras_hub.models.OpenAIPrivacyFilterTokenClassifierPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "opt/",
             "title": "OPT",
             "toc": True,
@@ -2984,6 +3130,76 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "qwen2_vl/",
+            "title": "Qwen2 VL",
+            "toc": True,
+            "children": [
+                {
+                    "path": "qwen2_vl_tokenizer",
+                    "title": "Qwen2VLTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.Qwen2VLTokenizer",
+                        "keras_hub.tokenizers.Qwen2VLTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_image_converter",
+                    "title": "Qwen2VLImageConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen2VLImageConverter",
+                        "keras_hub.layers.Qwen2VLImageConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_video_converter",
+                    "title": "Qwen2VLVideoConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen2VLVideoConverter",
+                        "keras_hub.layers.Qwen2VLVideoConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_backbone",
+                    "title": "Qwen2VLBackbone model",
+                    "generate": [
+                        "keras_hub.models.Qwen2VLBackbone",
+                        "keras_hub.models.Qwen2VLBackbone.from_preset",
+                        "keras_hub.models.Qwen2VLBackbone.token_embedding",
+                        "keras_hub.models.Qwen2VLBackbone.enable_lora",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_causal_lm",
+                    "title": "Qwen2VLCausalLM model",
+                    "generate": [
+                        "keras_hub.models.Qwen2VLCausalLM",
+                        "keras_hub.models.Qwen2VLCausalLM.from_preset",
+                        "keras_hub.models.Qwen2VLCausalLM.generate",
+                        "keras_hub.models.Qwen2VLCausalLM.backbone",
+                        "keras_hub.models.Qwen2VLCausalLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_causal_lm_preprocessor",
+                    "title": "Qwen2VLCausalLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Qwen2VLCausalLMPreprocessor",
+                        "keras_hub.models.Qwen2VLCausalLMPreprocessor.from_preset",
+                        "keras_hub.models.Qwen2VLCausalLMPreprocessor.tokenizer",
+                        "keras_hub.models.Qwen2VLCausalLMPreprocessor.image_converter",
+                        "keras_hub.models.Qwen2VLCausalLMPreprocessor.video_converter",
+                    ],
+                },
+                {
+                    "path": "qwen2_vl_vision_encoder",
+                    "title": "Qwen2VLVisionEncoder model",
+                    "generate": [
+                        "keras_hub.models.Qwen2VLVisionEncoder",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "qwen3/",
             "title": "Qwen3",
             "toc": True,
@@ -3163,6 +3379,60 @@ MODELS_MASTER = {
                         "keras_hub.models.Qwen3_5MoeCausalLMPreprocessor",
                         "keras_hub.models.Qwen3_5MoeCausalLMPreprocessor.from_preset",
                         "keras_hub.models.Qwen3_5MoeCausalLMPreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
+            "path": "qwen3_asr/",
+            "title": "Qwen3ASR",
+            "toc": True,
+            "children": [
+                {
+                    "path": "qwen3_asr_tokenizer",
+                    "title": "Qwen3ASRTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.Qwen3ASRTokenizer",
+                        "keras_hub.tokenizers.Qwen3ASRTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_asr_audio_converter",
+                    "title": "Qwen3ASRAudioConverter",
+                    "generate": [
+                        "keras_hub.layers.Qwen3ASRAudioConverter",
+                        "keras_hub.layers.Qwen3ASRAudioConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "qwen3_asr_backbone",
+                    "title": "Qwen3ASRBackbone model",
+                    "generate": [
+                        "keras_hub.models.Qwen3ASRBackbone",
+                        "keras_hub.models.Qwen3ASRBackbone.from_preset",
+                        "keras_hub.models.Qwen3ASRBackbone.token_embedding",
+                        "keras_hub.models.Qwen3ASRBackbone.enable_lora",
+                    ],
+                },
+                {
+                    "path": "qwen3_asr_causal_lm",
+                    "title": "Qwen3ASRCausalLM model",
+                    "generate": [
+                        "keras_hub.models.Qwen3ASRCausalLM",
+                        "keras_hub.models.Qwen3ASRCausalLM.from_preset",
+                        "keras_hub.models.Qwen3ASRCausalLM.generate",
+                        "keras_hub.models.Qwen3ASRCausalLM.backbone",
+                        "keras_hub.models.Qwen3ASRCausalLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "qwen3_asr_causal_lm_preprocessor",
+                    "title": "Qwen3ASRCausalLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Qwen3ASRCausalLMPreprocessor",
+                        "keras_hub.models.Qwen3ASRCausalLMPreprocessor.from_preset",
+                        "keras_hub.models.Qwen3ASRCausalLMPreprocessor.tokenizer",
+                        "keras_hub.models.Qwen3ASRCausalLMPreprocessor.audio_converter",
                     ],
                 },
             ],
