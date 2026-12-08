@@ -802,8 +802,7 @@ detection post-processing.
 ### Further Reading
 
 - For LoRA and QLoRA fine-tuning of Gemma, refer to the [Parameter-efficient
-  fine-tuning of Gemma with LoRA and QLoRA](https://keras.io/examples/keras_reci
-  pes/parameter_efficient_finetuning_of_gemma_with_lora_and_qlora/) example.
+  fine-tuning of Gemma with LoRA and QLoRA](https://keras.io/examples/keras_recipes/parameter_efficient_finetuning_of_gemma_with_lora_and_qlora/) example.
 - For quantization, refer to the [INT8 quantization in
   Keras](https://keras.io/guides/int8_quantization_in_keras/) guide.
 
