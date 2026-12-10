@@ -38,6 +38,14 @@ To use Keras 3, you will also need to install a backend framework, such as JAX, 
 - [Installing PyTorch](https://pytorch.org/get-started/locally/)
 - [Installing MLX](https://ml-explore.github.io/mlx/build/html/install.html)
 
+The MLX and OpenVINO backends are separate packages, `keras-mlx` and `keras-openvino`.
+You can install each one and its framework as a Keras extra:
+
+```
+pip install --upgrade "keras[mlx]"
+pip install --upgrade "keras[openvino]"
+```
+
 Still on Keras 2? See [Using Keras 2 (legacy)](/guides/migrating_to_keras_3/#using-keras-2-legacy) in the migration guide.
 
 ### Installing KerasHub
@@ -55,7 +63,7 @@ pip install --upgrade keras
 
 You can export the environment variable `KERAS_BACKEND`
 or you can edit your local config file at `~/.keras/keras.json` to configure your backend.
-Keras supports multiple pluggable backends; current options include `"jax"`, `"torch"`, and `"tensorflow"`. Example:
+Keras supports multiple pluggable backends; current options include `"jax"`, `"torch"`, `"tensorflow"`, `"mlx"`, and `"openvino"`. Example:
 
 ```
 export KERAS_BACKEND="jax"
@@ -109,6 +117,17 @@ conda activate keras-jax
 pip install -r requirements-jax-cuda.txt
 pip install --upgrade keras
 ```
+
+#### Apple silicon
+
+On a Mac with Apple silicon, the MLX backend runs on the GPU through Metal. There is no driver to install:
+
+```
+pip install --upgrade "keras[mlx]"
+export KERAS_BACKEND="mlx"
+```
+
+On Linux, the MLX backend runs on the CPU.
 ---
 
 ## Compatibility matrix
@@ -140,3 +159,9 @@ To use Keras 2 (legacy):
 The following Keras + PyTorch versions are compatible with each other:
 
 - `keras==3.15.1` & the latest `torch` release
+
+### MLX compatibility
+
+The `keras-mlx` version follows the Keras version:
+
+- `keras==3.16.0` & `keras-mlx==3.16.0`
