@@ -160,8 +160,9 @@ The following Keras + PyTorch versions are compatible with each other:
 
 - `keras==3.15.1` & the latest `torch` release
 
-### MLX compatibility
+### Pluggable backend compatibility
 
-The `keras-mlx` version follows the Keras version:
+The packages of pluggable backends, such as `keras-mlx` and `keras-openvino`, follow the Keras version:
 
 - `keras==3.16.0` & `keras-mlx==3.16.0`
+- `keras==3.16.0` & `keras-openvino==3.16.0`
