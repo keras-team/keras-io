@@ -29,7 +29,7 @@ This guide is broken down into the following parts:
 
 ## Setup
 
-The following guide uses [Keras Core](https://keras.io/keras_core/) to work in
+The following guide uses [Keras Core](https://keras.io/keras_3/) to work in
 any of `tensorflow`, `jax` or `torch`. Support for Keras Core is baked into
 KerasHub, simply change the `KERAS_BACKEND` environment variable below to change
 the backend you would like to use. We select the `jax` backend below, which will

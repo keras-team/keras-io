@@ -34,7 +34,7 @@ To run the code you need to use TensorFlow 2.3 or higher.
 ## The dataset
 
 This example uses the
-[United States Census Income Dataset](https://archive.ics.uci.edu/ml/datasets/Census-Income+%28KDD%29)
+[United States Census Income Dataset](https://archive.ics.uci.edu/dataset/117/census+income+kdd)
 provided by the
 [UC Irvine Machine Learning Repository](https://archive.ics.uci.edu/ml/index.php).
 The task is binary classification to determine whether a person makes over 50K a year.

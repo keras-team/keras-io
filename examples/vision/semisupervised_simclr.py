@@ -646,7 +646,7 @@ can be found in
 [this repository](https://github.com/beresandras/image-augmentation-layers-keras).
 - **Learning rate schedule**: a constant schedule is used here, but it is
 quite common in the literature to use a
-[cosine decay schedule](https://www.tensorflow.org/api_docs/python/tf/keras/experimental/CosineDecay),
+[cosine decay schedule](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/schedules/CosineDecay),
 which can further improve performance.
 - **Optimizer**: Adam is used in this example, as it provides good performance
 with default parameters. SGD with momentum requires more tuning, however it

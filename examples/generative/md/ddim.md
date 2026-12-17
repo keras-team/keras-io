@@ -791,7 +791,7 @@ I recommend trying both.
 * **weight decay**: I did occasionally run into diverged trainings when scaling up the
 model, and found that weight decay helps in avoiding instabilities at a low performance
 cost. This is why I use
-[AdamW](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/experimental/AdamW)
+[AdamW](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/AdamW)
 instead of [Adam](https://keras.io/api/optimizers/adam/) in this example.
 * **exponential moving average of weights**: This helps to reduce the variance of the KID
 metric, and helps in averaging out short-term changes during training.
