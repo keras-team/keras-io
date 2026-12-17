@@ -289,8 +289,8 @@ print("\nGPT-2 output:")
 print(output)
 
 """
-For more details on KerasHub `Sampler` class, you can check the code
-[here](https://github.com/keras-team/keras-hub/tree/master/keras_hub/samplers).
+For more details on KerasHub `Sampler` class, see the
+[samplers API documentation](https://keras.io/keras_hub/api/samplers/).
 """
 
 """
