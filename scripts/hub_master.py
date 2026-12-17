@@ -1568,6 +1568,41 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "flux2/",
+            "title": "Flux2",
+            "toc": True,
+            "children": [
+                {
+                    "path": "flux2_backbone",
+                    "title": "Flux2Backbone model",
+                    "generate": [
+                        "keras_hub.models.Flux2Backbone",
+                        "keras_hub.models.Flux2Backbone.from_preset",
+                    ],
+                },
+                {
+                    "path": "flux2_text_to_image",
+                    "title": "Flux2TextToImage model",
+                    "generate": [
+                        "keras_hub.models.Flux2TextToImage",
+                        "keras_hub.models.Flux2TextToImage.from_preset",
+                        "keras_hub.models.Flux2TextToImage.generate",
+                        "keras_hub.models.Flux2TextToImage.backbone",
+                        "keras_hub.models.Flux2TextToImage.preprocessor",
+                    ],
+                },
+                {
+                    "path": "flux2_text_to_image_preprocessor",
+                    "title": "Flux2TextToImagePreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Flux2TextToImagePreprocessor",
+                        "keras_hub.models.Flux2TextToImagePreprocessor.from_preset",
+                        "keras_hub.models.Flux2TextToImagePreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "f_net/",
             "title": "FNet",
             "toc": True,
@@ -1625,41 +1660,6 @@ MODELS_MASTER = {
                         "keras_hub.models.FNetMaskedLMPreprocessor",
                         "keras_hub.models.FNetMaskedLMPreprocessor.from_preset",
                         "keras_hub.models.FNetMaskedLMPreprocessor.tokenizer",
-                    ],
-                },
-            ],
-        },
-        {
-            "path": "flux2/",
-            "title": "Flux2",
-            "toc": True,
-            "children": [
-                {
-                    "path": "flux2_backbone",
-                    "title": "Flux2Backbone model",
-                    "generate": [
-                        "keras_hub.models.Flux2Backbone",
-                        "keras_hub.models.Flux2Backbone.from_preset",
-                    ],
-                },
-                {
-                    "path": "flux2_text_to_image",
-                    "title": "Flux2TextToImage model",
-                    "generate": [
-                        "keras_hub.models.Flux2TextToImage",
-                        "keras_hub.models.Flux2TextToImage.from_preset",
-                        "keras_hub.models.Flux2TextToImage.generate",
-                        "keras_hub.models.Flux2TextToImage.backbone",
-                        "keras_hub.models.Flux2TextToImage.preprocessor",
-                    ],
-                },
-                {
-                    "path": "flux2_text_to_image_preprocessor",
-                    "title": "Flux2TextToImagePreprocessor layer",
-                    "generate": [
-                        "keras_hub.models.Flux2TextToImagePreprocessor",
-                        "keras_hub.models.Flux2TextToImagePreprocessor.from_preset",
-                        "keras_hub.models.Flux2TextToImagePreprocessor.tokenizer",
                     ],
                 },
             ],
