@@ -298,7 +298,7 @@ visualize_images(image_paths, captions)
 
 
     
-![png](/home/laxmareddyp/keras_guides/keras-io/guides/img/rag_pipeline_with_keras_hub/rag_pipeline_with_keras_hub_11_0.png)
+![png](/img/guides/rag_pipeline_with_keras_hub/rag_pipeline_with_keras_hub_11_0.png)
     
 
 
@@ -575,7 +575,7 @@ MRI shows a 1.5cm lesion in the right frontal lobe, non-enhancing, no edema.
 ```
 </div>
 
-![png](/home/laxmareddyp/keras_guides/keras-io/guides/img/rag_pipeline_with_keras_hub/rag_pipeline_with_keras_hub_21_2.png)
+![png](/img/guides/rag_pipeline_with_keras_hub/rag_pipeline_with_keras_hub_21_2.png)
     
 
 

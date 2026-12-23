@@ -219,7 +219,7 @@ class KerasIO:
         md_content = "\n".join(md_content_lines)
         # Normalize img urls
         md_content = md_content.replace(
-            str(img_dir) + "/" + name, self.url + site_img_dir
+            str(img_dir) + "/" + os.path.basename(name), self.url + site_img_dir
         )
         # Insert --- before H2 titles
         md_content = md_content.replace("\n## ", "\n---\n## ")
@@ -350,7 +350,7 @@ class KerasIO:
         md_content = open(md_path).read()
         md_content = md_content.replace("../guides/img/", "/img/guides/")
         github_repo_dir = str(GUIDES_GH_LOCATION)
-        site_img_dir = "img/guides/" + name
+        site_img_dir = "img/guides/" + os.path.basename(name)
         md_content = self.preprocess_tutobook_md_source(
             md_content, name + ".py", github_repo_dir, img_dir, site_img_dir
         )
