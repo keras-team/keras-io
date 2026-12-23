@@ -2,7 +2,7 @@
 Title: Fine-tuning a KerasHub Gemma3 checkpoint with Tunix
 Author: [Minho Ryu](https://github.com/bzantium)
 Date created: 2026/11/09
-Last modified: 2026/11/09
+Last modified: 2026/11/15
 Description: Export Gemma3 270M from KerasHub and verify a Tunix training roundtrip.
 Accelerator: None
 """
