@@ -2,7 +2,7 @@
 
 **Author:** [Matthew Watson](https://github.com/mattdangerw/)<br>
 **Date created:** 2022/04/18<br>
-**Last modified:** 2023/07/15<br>
+**Last modified:** 2026/12/17<br>
 **Description:** Use KerasHub to train a Transformer model from scratch.
 
 
@@ -42,6 +42,7 @@ os.environ["KERAS_BACKEND"] = "jax"  # or "tensorflow" or "torch"
 import keras_hub
 import tensorflow as tf
 import keras
+import pandas as pd
 ```
 <div class="k-default-codeblock">
 ```
@@ -62,19 +63,32 @@ this guide.
 
 
 ```python
-# Download pretraining data.
-keras.utils.get_file(
-    origin="https://s3.amazonaws.com/research.metamind.io/wikitext/wikitext-103-raw-v1.zip",
-    extract=True,
+# Download pretraining data. WikiText-103 is hosted on Hugging Face as Parquet
+# files, which we write out as plain text files (one paragraph per line).
+wiki_url = (
+    "https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/"
+    "wikitext-103-raw-v1/"
 )
 wiki_dir = os.path.expanduser("~/.keras/datasets/wikitext-103-raw/")
+os.makedirs(wiki_dir, exist_ok=True)
+for split, shards in [
+    ("train", ["train-00000-of-00002", "train-00001-of-00002"]),
+    ("valid", ["validation-00000-of-00001"]),
+]:
+    with open(wiki_dir + f"wiki.{split}.raw", "w") as f:
+        for shard in shards:
+            path = keras.utils.get_file(
+                fname=f"wikitext-103-raw-v1-{shard}.parquet",
+                origin=wiki_url + shard + ".parquet",
+            )
+            f.writelines(pd.read_parquet(path)["text"])
 
 # Download finetuning data.
-keras.utils.get_file(
+sst_dir = keras.utils.get_file(
     origin="https://dl.fbaipublicfiles.com/glue/data/SST-2.zip",
     extract=True,
 )
-sst_dir = os.path.expanduser("~/.keras/datasets/SST-2/")
+sst_dir = os.path.join(sst_dir, "SST-2/")
 
 # Download vocabulary data.
 vocab_file = keras.utils.get_file(
@@ -589,7 +603,7 @@ inputs = keras.Input(shape=(SEQ_LENGTH,), dtype="int32")
 
 # Encode and pool the tokens.
 encoded_tokens = encoder_model(inputs)
-pooled_tokens = keras.layers.GlobalAveragePooling1D()(encoded_tokens[0])
+pooled_tokens = keras.layers.GlobalAveragePooling1D()(encoded_tokens)
 
 # Predict an output label.
 outputs = keras.layers.Dense(1, activation="sigmoid")(pooled_tokens)
