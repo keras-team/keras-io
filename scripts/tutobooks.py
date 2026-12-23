@@ -86,6 +86,7 @@ def nb_to_py(nb_path, py_path):
     py += "Date created: FILLME\n"
     py += "Last modified: FILLME\n"
     py += "Description: FILLME\n"
+    py += "Accelerator: FILLME\n"
     py += '"""\n'
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":
@@ -93,7 +94,9 @@ def nb_to_py(nb_path, py_path):
             if cell["source"] and cell["source"][0] and cell["source"][0][0] == "!":
                 # It's a shell cell
                 py += '"""shell\n'
-                py += "".join(cell["source"]) + "\n"
+                # py_to_nb adds the "!" back, so drop it here.
+                lines = "".join(cell["source"]).split("\n")
+                py += "\n".join(line.removeprefix("!") for line in lines) + "\n"
                 py += '"""\n\n'
             else:
                 # It's a Python cell
