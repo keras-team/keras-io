@@ -196,11 +196,11 @@ def create_cross_attention_module(
     latent_dim, data_dim, projection_dim, ffn_units, dropout_rate
 ):
     inputs = {
-        # Recieve the latent array as an input of shape [1, latent_dim, projection_dim].
+        # Receive the latent array as an input of shape [1, latent_dim, projection_dim].
         "latent_array": layers.Input(
             shape=(latent_dim, projection_dim), name="latent_array"
         ),
-        # Recieve the data_array (encoded image) as an input of shape [batch_size, data_dim, projection_dim].
+        # Receive the data_array (encoded image) as an input of shape [batch_size, data_dim, projection_dim].
         "data_array": layers.Input(shape=(data_dim, projection_dim), name="data_array"),
     }
 
