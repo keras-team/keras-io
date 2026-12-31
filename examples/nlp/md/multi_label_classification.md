@@ -22,7 +22,7 @@ best belong to.
 The dataset was collected using the
 [`arXiv` Python library](https://github.com/lukasschwab/arxiv.py)
 that provides a wrapper around the
-[original arXiv API](http://arxiv.org/help/api/index).
+[original arXiv API](https://info.arxiv.org/help/api/index.html).
 To learn more about the data collection process, please refer to
 [this notebook](https://github.com/soumik12345/multi-label-text-classification/blob/master/arxiv_scrape.ipynb).
 Additionally, you can also find the dataset on
