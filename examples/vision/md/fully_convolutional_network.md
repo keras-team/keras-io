@@ -286,7 +286,7 @@ for filter_idx in range(len(units)):
         activation="relu",
         padding="same",
         use_bias=False,
-        kernel_initializer=keras.initializers.Constant(1.0),,
+        kernel_initializer=keras.initializers.Constant(1.0),
     )
     dense_convs.append(dense_conv)
     dropout_layer = keras.layers.Dropout(0.5)
