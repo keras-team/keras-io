@@ -5239,6 +5239,10 @@ HUB_GUIDES_MASTER = {
             "title": "Loading Hugging Face Transformers Checkpoints",
         },
         {
+            "path": "lora_on_mac_with_mlx",
+            "title": "Fine-tune an LLM on a Mac with LoRA and MLX",
+        },
+        {
             "path": "function_calling_with_keras_hub",
             "title": "Function Calling with KerasHub models",
         },
