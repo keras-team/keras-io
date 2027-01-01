@@ -1568,6 +1568,41 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "flux2/",
+            "title": "Flux2",
+            "toc": True,
+            "children": [
+                {
+                    "path": "flux2_backbone",
+                    "title": "Flux2Backbone model",
+                    "generate": [
+                        "keras_hub.models.Flux2Backbone",
+                        "keras_hub.models.Flux2Backbone.from_preset",
+                    ],
+                },
+                {
+                    "path": "flux2_text_to_image",
+                    "title": "Flux2TextToImage model",
+                    "generate": [
+                        "keras_hub.models.Flux2TextToImage",
+                        "keras_hub.models.Flux2TextToImage.from_preset",
+                        "keras_hub.models.Flux2TextToImage.generate",
+                        "keras_hub.models.Flux2TextToImage.backbone",
+                        "keras_hub.models.Flux2TextToImage.preprocessor",
+                    ],
+                },
+                {
+                    "path": "flux2_text_to_image_preprocessor",
+                    "title": "Flux2TextToImagePreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.Flux2TextToImagePreprocessor",
+                        "keras_hub.models.Flux2TextToImagePreprocessor.from_preset",
+                        "keras_hub.models.Flux2TextToImagePreprocessor.tokenizer",
+                    ],
+                },
+            ],
+        },
+        {
             "path": "f_net/",
             "title": "FNet",
             "toc": True,
@@ -4536,6 +4571,65 @@ MODELS_MASTER = {
             ],
         },
         {
+            "path": "unlimited_ocr/",
+            "title": "UnlimitedOCR",
+            "toc": True,
+            "children": [
+                {
+                    "path": "unlimited_ocr_tokenizer",
+                    "title": "UnlimitedOCRTokenizer",
+                    "generate": [
+                        "keras_hub.tokenizers.UnlimitedOCRTokenizer",
+                        "keras_hub.tokenizers.UnlimitedOCRTokenizer.from_preset",
+                    ],
+                },
+                {
+                    "path": "unlimited_ocr_image_converter",
+                    "title": "UnlimitedOCRImageConverter",
+                    "generate": [
+                        "keras_hub.layers.UnlimitedOCRImageConverter",
+                        "keras_hub.layers.UnlimitedOCRImageConverter.from_preset",
+                    ],
+                },
+                {
+                    "path": "unlimited_ocr_backbone",
+                    "title": "UnlimitedOCRBackbone model",
+                    "generate": [
+                        "keras_hub.models.UnlimitedOCRBackbone",
+                        "keras_hub.models.UnlimitedOCRBackbone.from_preset",
+                        "keras_hub.models.UnlimitedOCRBackbone.token_embedding",
+                        "keras_hub.models.UnlimitedOCRBackbone.enable_lora",
+                    ],
+                },
+                {
+                    "path": "unlimited_ocr_causal_lm",
+                    "title": "UnlimitedOCRCausalLM model",
+                    "generate": [
+                        "keras_hub.models.UnlimitedOCRCausalLM",
+                        "keras_hub.models.UnlimitedOCRCausalLM.from_preset",
+                        "keras_hub.models.UnlimitedOCRCausalLM.generate",
+                        "keras_hub.models.UnlimitedOCRCausalLM.backbone",
+                        "keras_hub.models.UnlimitedOCRCausalLM.preprocessor",
+                    ],
+                },
+                {
+                    "path": "unlimited_ocr_causal_lm_preprocessor",
+                    "title": "UnlimitedOCRCausalLMPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.UnlimitedOCRCausalLMPreprocessor",
+                        "keras_hub.models.UnlimitedOCRCausalLMPreprocessor.from_preset",
+                        "keras_hub.models.UnlimitedOCRCausalLMPreprocessor.tokenizer",
+                        "keras_hub.models.UnlimitedOCRCausalLMPreprocessor.image_converter",
+                    ],
+                },
+                {
+                    "path": "unlimited_ocr_vision_encoder",
+                    "title": "UnlimitedOCRVisionEncoder model",
+                    "generate": ["keras_hub.models.UnlimitedOCRVisionEncoder"],
+                },
+            ],
+        },
+        {
             "path": "vgg/",
             "title": "VGG",
             "toc": True,
@@ -4692,6 +4786,27 @@ MODELS_MASTER = {
                     "generate": [
                         "keras_hub.models.WhisperBackbone",
                         "keras_hub.models.WhisperBackbone.from_preset",
+                    ],
+                },
+                {
+                    "path": "whisper_audio_to_text",
+                    "title": "WhisperAudioToText model",
+                    "generate": [
+                        "keras_hub.models.WhisperAudioToText",
+                        "keras_hub.models.WhisperAudioToText.from_preset",
+                        "keras_hub.models.WhisperAudioToText.generate",
+                        "keras_hub.models.WhisperAudioToText.backbone",
+                        "keras_hub.models.WhisperAudioToText.preprocessor",
+                    ],
+                },
+                {
+                    "path": "whisper_audio_to_text_preprocessor",
+                    "title": "WhisperAudioToTextPreprocessor layer",
+                    "generate": [
+                        "keras_hub.models.WhisperAudioToTextPreprocessor",
+                        "keras_hub.models.WhisperAudioToTextPreprocessor.from_preset",
+                        "keras_hub.models.WhisperAudioToTextPreprocessor.tokenizer",
+                        "keras_hub.models.WhisperAudioToTextPreprocessor.audio_converter",
                     ],
                 },
             ],
