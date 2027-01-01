@@ -603,6 +603,12 @@ EXAMPLES_MASTER = {
                     "subcategory": "Named entity recognition",
                     "keras_3": True,
                 },
+                {
+                    "path": "ner_with_keras_hub",
+                    "title": "Named Entity Recognition with KerasHub",
+                    "subcategory": "Named entity recognition",
+                    "keras_3": True,
+                },
                 # Sequence-to-sequence
                 {
                     "path": "text_extraction_with_bert",
